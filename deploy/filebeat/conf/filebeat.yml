@@ -1,0 +1,43 @@
+# Filebeat 输入配置，定义要收集的日志源
+filebeat.inputs:
+  # 日志输入类型配置
+  - type: log
+    # 启用该日志输入
+    enabled: true
+    # 要收集的日志文件路径，支持通配符
+    paths:
+      - /var/lib/docker/containers/*/*-json.log
+
+# Filebeat 模块配置
+filebeat.config:
+  modules:
+    # 模块配置文件路径
+    path: ${path.config}/modules.d/*.yml
+    # 禁用模块配置热加载
+    reload.enabled: false
+
+# 数据处理管道配置，可添加、修改或删除字段
+processors:
+  # 添加云服务元数据
+  - add_cloud_metadata: ~
+  # 添加 Docker 容器元数据
+  - add_docker_metadata: ~
+
+# Kafka 输出配置，将收集的日志发送到 Kafka 集群
+output.kafka:
+  # 启用 Kafka 输出
+  enabled: true
+  # Kafka 集群地址
+  hosts: ["kafka:9092"]
+  # 要发送日志的 Kafka 主题，需提前创建
+  #要提前创建topic
+  topic: "looklook-log"
+  partition.hash:
+    # 仅使用可达的分区
+    reachable_only: true
+  # 消息压缩方式
+  compression: gzip
+  # 最大消息字节数
+  max_message_bytes: 1000000
+  # 消息确认级别
+  required_acks: 1

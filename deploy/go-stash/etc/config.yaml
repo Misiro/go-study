@@ -1,0 +1,60 @@
+# 定义集群配置
+Clusters:
+  - Input:
+      # 配置输入源为 Kafka
+      Kafka:
+        # Kafka 客户端的名称
+        Name: gostash
+        # Kafka 代理服务器地址列表
+        Brokers:
+          - "kafka:9092"
+        # 要消费的 Kafka 主题列表
+        Topics:
+          - looklook-log
+        # Kafka 消费者组名称
+        Group: pro
+        # Kafka 消费者数量
+        Consumers: 16
+    Filters:
+      # 过滤规则：丢弃符合条件的消息
+      - Action: drop
+        Conditions:
+          - Key: k8s_container_name
+            Value: "-rpc"
+            Type: contains
+          - Key: level
+            Value: info
+            Type: match
+            Op: and
+      # 过滤规则：移除指定字段
+      - Action: remove_field
+        Fields:
+          # - message
+          - _source
+          - _type
+          - _score
+          - _id
+          - "@version"
+          - topic
+          - index
+          - beat
+          - docker_container
+          - offset
+          - prospector
+          - source
+          - stream
+          - "@metadata"
+      # 过滤规则：转移字段值
+      - Action: transfer
+        # 源字段
+        Field: message
+        # 目标字段
+        Target: data
+    Output:
+      # 配置输出目标为 ElasticSearch
+      ElasticSearch:
+        # ElasticSearch 服务器地址列表
+        Hosts:
+          - "http://elasticsearch:9200"
+        # ElasticSearch 索引名称，使用日期格式
+        Index: "looklook-{{yyyy-MM-dd}}"
