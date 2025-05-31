@@ -19,18 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserEnter_Login_FullMethodName                = "/pb.user_enter/login"
-	UserEnter_Register_FullMethodName             = "/pb.user_enter/register"
-	UserEnter_GetUserInfo_FullMethodName          = "/pb.user_enter/getUserInfo"
-	UserEnter_GetUserAuthByAuthKey_FullMethodName = "/pb.user_enter/getUserAuthByAuthKey"
-	UserEnter_GetUserAuthByUserId_FullMethodName  = "/pb.user_enter/getUserAuthByUserId"
-	UserEnter_GenerateToken_FullMethodName        = "/pb.user_enter/generateToken"
+	UserCenter_Login_FullMethodName                = "/pb.user_center/login"
+	UserCenter_Register_FullMethodName             = "/pb.user_center/register"
+	UserCenter_GetUserInfo_FullMethodName          = "/pb.user_center/getUserInfo"
+	UserCenter_GetUserAuthByAuthKey_FullMethodName = "/pb.user_center/getUserAuthByAuthKey"
+	UserCenter_GetUserAuthByUserId_FullMethodName  = "/pb.user_center/getUserAuthByUserId"
+	UserCenter_GenerateToken_FullMethodName        = "/pb.user_center/generateToken"
 )
 
-// UserEnterClient is the client API for UserEnter service.
+// UserCenterClient is the client API for UserCenter service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type UserEnterClient interface {
+type UserCenterClient interface {
 	Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error)
 	Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error)
 	GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error)
@@ -39,271 +39,271 @@ type UserEnterClient interface {
 	GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error)
 }
 
-type userEnterClient struct {
+type userCenterClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewUserEnterClient(cc grpc.ClientConnInterface) UserEnterClient {
-	return &userEnterClient{cc}
+func NewUserCenterClient(cc grpc.ClientConnInterface) UserCenterClient {
+	return &userCenterClient{cc}
 }
 
-func (c *userEnterClient) Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error) {
+func (c *userCenterClient) Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(LoginResp)
-	err := c.cc.Invoke(ctx, UserEnter_Login_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_Login_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *userEnterClient) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
+func (c *userCenterClient) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RegisterResp)
-	err := c.cc.Invoke(ctx, UserEnter_Register_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_Register_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *userEnterClient) GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error) {
+func (c *userCenterClient) GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserInfoResp)
-	err := c.cc.Invoke(ctx, UserEnter_GetUserInfo_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_GetUserInfo_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *userEnterClient) GetUserAuthByAuthKey(ctx context.Context, in *GetUserAuthByAuthKeyReq, opts ...grpc.CallOption) (*GetUserAuthByAuthKeyResp, error) {
+func (c *userCenterClient) GetUserAuthByAuthKey(ctx context.Context, in *GetUserAuthByAuthKeyReq, opts ...grpc.CallOption) (*GetUserAuthByAuthKeyResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserAuthByAuthKeyResp)
-	err := c.cc.Invoke(ctx, UserEnter_GetUserAuthByAuthKey_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_GetUserAuthByAuthKey_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *userEnterClient) GetUserAuthByUserId(ctx context.Context, in *GetUserAuthByUserIdReq, opts ...grpc.CallOption) (*GetUserAuthByUserIdResp, error) {
+func (c *userCenterClient) GetUserAuthByUserId(ctx context.Context, in *GetUserAuthByUserIdReq, opts ...grpc.CallOption) (*GetUserAuthByUserIdResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserAuthByUserIdResp)
-	err := c.cc.Invoke(ctx, UserEnter_GetUserAuthByUserId_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_GetUserAuthByUserId_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *userEnterClient) GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error) {
+func (c *userCenterClient) GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GenerateTokenResp)
-	err := c.cc.Invoke(ctx, UserEnter_GenerateToken_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UserCenter_GenerateToken_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// UserEnterServer is the server API for UserEnter service.
-// All implementations must embed UnimplementedUserEnterServer
+// UserCenterServer is the server API for UserCenter service.
+// All implementations must embed UnimplementedUserCenterServer
 // for forward compatibility.
-type UserEnterServer interface {
+type UserCenterServer interface {
 	Login(context.Context, *LoginReq) (*LoginResp, error)
 	Register(context.Context, *RegisterReq) (*RegisterResp, error)
 	GetUserInfo(context.Context, *GetUserInfoReq) (*GetUserInfoResp, error)
 	GetUserAuthByAuthKey(context.Context, *GetUserAuthByAuthKeyReq) (*GetUserAuthByAuthKeyResp, error)
 	GetUserAuthByUserId(context.Context, *GetUserAuthByUserIdReq) (*GetUserAuthByUserIdResp, error)
 	GenerateToken(context.Context, *GenerateTokenReq) (*GenerateTokenResp, error)
-	mustEmbedUnimplementedUserEnterServer()
+	mustEmbedUnimplementedUserCenterServer()
 }
 
-// UnimplementedUserEnterServer must be embedded to have
+// UnimplementedUserCenterServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedUserEnterServer struct{}
+type UnimplementedUserCenterServer struct{}
 
-func (UnimplementedUserEnterServer) Login(context.Context, *LoginReq) (*LoginResp, error) {
+func (UnimplementedUserCenterServer) Login(context.Context, *LoginReq) (*LoginResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Login not implemented")
 }
-func (UnimplementedUserEnterServer) Register(context.Context, *RegisterReq) (*RegisterResp, error) {
+func (UnimplementedUserCenterServer) Register(context.Context, *RegisterReq) (*RegisterResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Register not implemented")
 }
-func (UnimplementedUserEnterServer) GetUserInfo(context.Context, *GetUserInfoReq) (*GetUserInfoResp, error) {
+func (UnimplementedUserCenterServer) GetUserInfo(context.Context, *GetUserInfoReq) (*GetUserInfoResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserInfo not implemented")
 }
-func (UnimplementedUserEnterServer) GetUserAuthByAuthKey(context.Context, *GetUserAuthByAuthKeyReq) (*GetUserAuthByAuthKeyResp, error) {
+func (UnimplementedUserCenterServer) GetUserAuthByAuthKey(context.Context, *GetUserAuthByAuthKeyReq) (*GetUserAuthByAuthKeyResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserAuthByAuthKey not implemented")
 }
-func (UnimplementedUserEnterServer) GetUserAuthByUserId(context.Context, *GetUserAuthByUserIdReq) (*GetUserAuthByUserIdResp, error) {
+func (UnimplementedUserCenterServer) GetUserAuthByUserId(context.Context, *GetUserAuthByUserIdReq) (*GetUserAuthByUserIdResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserAuthByUserId not implemented")
 }
-func (UnimplementedUserEnterServer) GenerateToken(context.Context, *GenerateTokenReq) (*GenerateTokenResp, error) {
+func (UnimplementedUserCenterServer) GenerateToken(context.Context, *GenerateTokenReq) (*GenerateTokenResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateToken not implemented")
 }
-func (UnimplementedUserEnterServer) mustEmbedUnimplementedUserEnterServer() {}
-func (UnimplementedUserEnterServer) testEmbeddedByValue()                   {}
+func (UnimplementedUserCenterServer) mustEmbedUnimplementedUserCenterServer() {}
+func (UnimplementedUserCenterServer) testEmbeddedByValue()                    {}
 
-// UnsafeUserEnterServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to UserEnterServer will
+// UnsafeUserCenterServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to UserCenterServer will
 // result in compilation errors.
-type UnsafeUserEnterServer interface {
-	mustEmbedUnimplementedUserEnterServer()
+type UnsafeUserCenterServer interface {
+	mustEmbedUnimplementedUserCenterServer()
 }
 
-func RegisterUserEnterServer(s grpc.ServiceRegistrar, srv UserEnterServer) {
-	// If the following call pancis, it indicates UnimplementedUserEnterServer was
+func RegisterUserCenterServer(s grpc.ServiceRegistrar, srv UserCenterServer) {
+	// If the following call pancis, it indicates UnimplementedUserCenterServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&UserEnter_ServiceDesc, srv)
+	s.RegisterService(&UserCenter_ServiceDesc, srv)
 }
 
-func _UserEnter_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(LoginReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).Login(ctx, in)
+		return srv.(UserCenterServer).Login(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_Login_FullMethodName,
+		FullMethod: UserCenter_Login_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).Login(ctx, req.(*LoginReq))
+		return srv.(UserCenterServer).Login(ctx, req.(*LoginReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserEnter_Register_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_Register_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RegisterReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).Register(ctx, in)
+		return srv.(UserCenterServer).Register(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_Register_FullMethodName,
+		FullMethod: UserCenter_Register_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).Register(ctx, req.(*RegisterReq))
+		return srv.(UserCenterServer).Register(ctx, req.(*RegisterReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserEnter_GetUserInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_GetUserInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserInfoReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).GetUserInfo(ctx, in)
+		return srv.(UserCenterServer).GetUserInfo(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_GetUserInfo_FullMethodName,
+		FullMethod: UserCenter_GetUserInfo_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).GetUserInfo(ctx, req.(*GetUserInfoReq))
+		return srv.(UserCenterServer).GetUserInfo(ctx, req.(*GetUserInfoReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserEnter_GetUserAuthByAuthKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_GetUserAuthByAuthKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserAuthByAuthKeyReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).GetUserAuthByAuthKey(ctx, in)
+		return srv.(UserCenterServer).GetUserAuthByAuthKey(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_GetUserAuthByAuthKey_FullMethodName,
+		FullMethod: UserCenter_GetUserAuthByAuthKey_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).GetUserAuthByAuthKey(ctx, req.(*GetUserAuthByAuthKeyReq))
+		return srv.(UserCenterServer).GetUserAuthByAuthKey(ctx, req.(*GetUserAuthByAuthKeyReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserEnter_GetUserAuthByUserId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_GetUserAuthByUserId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserAuthByUserIdReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).GetUserAuthByUserId(ctx, in)
+		return srv.(UserCenterServer).GetUserAuthByUserId(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_GetUserAuthByUserId_FullMethodName,
+		FullMethod: UserCenter_GetUserAuthByUserId_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).GetUserAuthByUserId(ctx, req.(*GetUserAuthByUserIdReq))
+		return srv.(UserCenterServer).GetUserAuthByUserId(ctx, req.(*GetUserAuthByUserIdReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserEnter_GenerateToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCenter_GenerateToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GenerateTokenReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserEnterServer).GenerateToken(ctx, in)
+		return srv.(UserCenterServer).GenerateToken(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserEnter_GenerateToken_FullMethodName,
+		FullMethod: UserCenter_GenerateToken_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserEnterServer).GenerateToken(ctx, req.(*GenerateTokenReq))
+		return srv.(UserCenterServer).GenerateToken(ctx, req.(*GenerateTokenReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// UserEnter_ServiceDesc is the grpc.ServiceDesc for UserEnter service.
+// UserCenter_ServiceDesc is the grpc.ServiceDesc for UserCenter service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var UserEnter_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "pb.user_enter",
-	HandlerType: (*UserEnterServer)(nil),
+var UserCenter_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "pb.user_center",
+	HandlerType: (*UserCenterServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "login",
-			Handler:    _UserEnter_Login_Handler,
+			Handler:    _UserCenter_Login_Handler,
 		},
 		{
 			MethodName: "register",
-			Handler:    _UserEnter_Register_Handler,
+			Handler:    _UserCenter_Register_Handler,
 		},
 		{
 			MethodName: "getUserInfo",
-			Handler:    _UserEnter_GetUserInfo_Handler,
+			Handler:    _UserCenter_GetUserInfo_Handler,
 		},
 		{
 			MethodName: "getUserAuthByAuthKey",
-			Handler:    _UserEnter_GetUserAuthByAuthKey_Handler,
+			Handler:    _UserCenter_GetUserAuthByAuthKey_Handler,
 		},
 		{
 			MethodName: "getUserAuthByUserId",
-			Handler:    _UserEnter_GetUserAuthByUserId_Handler,
+			Handler:    _UserCenter_GetUserAuthByUserId_Handler,
 		},
 		{
 			MethodName: "generateToken",
-			Handler:    _UserEnter_GenerateToken_Handler,
+			Handler:    _UserCenter_GenerateToken_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -867,9 +867,8 @@ const file_desc_user_center_proto_rawDesc = "" +
 	"\x11GenerateTokenResp\x12 \n" +
 	"\vaccessToken\x18\x01 \x01(\tR\vaccessToken\x12\"\n" +
 	"\faccessExpire\x18\x02 \x01(\x03R\faccessExpire\x12\"\n" +
-	"\frefreshAfter\x18\x03 \x01(\x03R\frefreshAfter2\xfa\x02\n" +
-	"\n" +
-	"user_enter\x12$\n" +
+	"\frefreshAfter\x18\x03 \x01(\x03R\frefreshAfter2\xfb\x02\n" +
+	"\vuser_center\x12$\n" +
 	"\x05login\x12\f.pb.LoginReq\x1a\r.pb.LoginResp\x12-\n" +
 	"\bregister\x12\x0f.pb.RegisterReq\x1a\x10.pb.RegisterResp\x126\n" +
 	"\vgetUserInfo\x12\x12.pb.GetUserInfoReq\x1a\x13.pb.GetUserInfoResp\x12Q\n" +
@@ -910,18 +909,18 @@ var file_desc_user_center_proto_depIdxs = []int32{
 	0,  // 0: pb.GetUserInfoResp.user:type_name -> pb.User
 	1,  // 1: pb.GetUserAuthByAuthKeyResp.userAuth:type_name -> pb.UserAuth
 	1,  // 2: pb.GetUserAuthByUserIdResp.userAuth:type_name -> pb.UserAuth
-	4,  // 3: pb.user_enter.login:input_type -> pb.LoginReq
-	2,  // 4: pb.user_enter.register:input_type -> pb.RegisterReq
-	6,  // 5: pb.user_enter.getUserInfo:input_type -> pb.GetUserInfoReq
-	8,  // 6: pb.user_enter.getUserAuthByAuthKey:input_type -> pb.GetUserAuthByAuthKeyReq
-	10, // 7: pb.user_enter.getUserAuthByUserId:input_type -> pb.GetUserAuthByUserIdReq
-	12, // 8: pb.user_enter.generateToken:input_type -> pb.GenerateTokenReq
-	5,  // 9: pb.user_enter.login:output_type -> pb.LoginResp
-	3,  // 10: pb.user_enter.register:output_type -> pb.RegisterResp
-	7,  // 11: pb.user_enter.getUserInfo:output_type -> pb.GetUserInfoResp
-	9,  // 12: pb.user_enter.getUserAuthByAuthKey:output_type -> pb.GetUserAuthByAuthKeyResp
-	11, // 13: pb.user_enter.getUserAuthByUserId:output_type -> pb.GetUserAuthByUserIdResp
-	13, // 14: pb.user_enter.generateToken:output_type -> pb.GenerateTokenResp
+	4,  // 3: pb.user_center.login:input_type -> pb.LoginReq
+	2,  // 4: pb.user_center.register:input_type -> pb.RegisterReq
+	6,  // 5: pb.user_center.getUserInfo:input_type -> pb.GetUserInfoReq
+	8,  // 6: pb.user_center.getUserAuthByAuthKey:input_type -> pb.GetUserAuthByAuthKeyReq
+	10, // 7: pb.user_center.getUserAuthByUserId:input_type -> pb.GetUserAuthByUserIdReq
+	12, // 8: pb.user_center.generateToken:input_type -> pb.GenerateTokenReq
+	5,  // 9: pb.user_center.login:output_type -> pb.LoginResp
+	3,  // 10: pb.user_center.register:output_type -> pb.RegisterResp
+	7,  // 11: pb.user_center.getUserInfo:output_type -> pb.GetUserInfoResp
+	9,  // 12: pb.user_center.getUserAuthByAuthKey:output_type -> pb.GetUserAuthByAuthKeyResp
+	11, // 13: pb.user_center.getUserAuthByUserId:output_type -> pb.GetUserAuthByUserIdResp
+	13, // 14: pb.user_center.generateToken:output_type -> pb.GenerateTokenResp
 	9,  // [9:15] is the sub-list for method output_type
 	3,  // [3:9] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name

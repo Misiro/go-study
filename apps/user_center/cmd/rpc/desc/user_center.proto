@@ -82,7 +82,7 @@ message GenerateTokenResp{
   int64 refreshAfter = 3;
 }
 
-service user_enter{
+service user_center{
   rpc login(LoginReq) returns (LoginResp);
   rpc register(RegisterReq) returns (RegisterResp);
   rpc getUserInfo(GetUserInfoReq) returns (GetUserInfoResp);

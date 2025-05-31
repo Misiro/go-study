@@ -29,7 +29,7 @@ type (
 	User                     = pb.User
 	UserAuth                 = pb.UserAuth
 
-	UserEnter interface {
+	UserCenter interface {
 		Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error)
 		Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error)
 		GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error)
@@ -38,43 +38,43 @@ type (
 		GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error)
 	}
 
-	defaultUserEnter struct {
+	defaultUserCenter struct {
 		cli zrpc.Client
 	}
 )
 
-func NewUserEnter(cli zrpc.Client) UserEnter {
-	return &defaultUserEnter{
+func NewUserCenter(cli zrpc.Client) UserCenter {
+	return &defaultUserCenter{
 		cli: cli,
 	}
 }
 
-func (m *defaultUserEnter) Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.Login(ctx, in, opts...)
 }
 
-func (m *defaultUserEnter) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.Register(ctx, in, opts...)
 }
 
-func (m *defaultUserEnter) GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) GetUserInfo(ctx context.Context, in *GetUserInfoReq, opts ...grpc.CallOption) (*GetUserInfoResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.GetUserInfo(ctx, in, opts...)
 }
 
-func (m *defaultUserEnter) GetUserAuthByAuthKey(ctx context.Context, in *GetUserAuthByAuthKeyReq, opts ...grpc.CallOption) (*GetUserAuthByAuthKeyResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) GetUserAuthByAuthKey(ctx context.Context, in *GetUserAuthByAuthKeyReq, opts ...grpc.CallOption) (*GetUserAuthByAuthKeyResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.GetUserAuthByAuthKey(ctx, in, opts...)
 }
 
-func (m *defaultUserEnter) GetUserAuthByUserId(ctx context.Context, in *GetUserAuthByUserIdReq, opts ...grpc.CallOption) (*GetUserAuthByUserIdResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) GetUserAuthByUserId(ctx context.Context, in *GetUserAuthByUserIdReq, opts ...grpc.CallOption) (*GetUserAuthByUserIdResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.GetUserAuthByUserId(ctx, in, opts...)
 }
 
-func (m *defaultUserEnter) GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error) {
-	client := pb.NewUserEnterClient(m.cli.Conn())
+func (m *defaultUserCenter) GenerateToken(ctx context.Context, in *GenerateTokenReq, opts ...grpc.CallOption) (*GenerateTokenResp, error) {
+	client := pb.NewUserCenterClient(m.cli.Conn())
 	return client.GenerateToken(ctx, in, opts...)
 }

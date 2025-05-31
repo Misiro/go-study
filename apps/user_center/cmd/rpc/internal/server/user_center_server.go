@@ -12,43 +12,43 @@ import (
 	"looklook/apps/user_center/cmd/rpc/pb"
 )
 
-type UserEnterServer struct {
+type UserCenterServer struct {
 	svcCtx *svc.ServiceContext
-	pb.UnimplementedUserEnterServer
+	pb.UnimplementedUserCenterServer
 }
 
-func NewUserEnterServer(svcCtx *svc.ServiceContext) *UserEnterServer {
-	return &UserEnterServer{
+func NewUserCenterServer(svcCtx *svc.ServiceContext) *UserCenterServer {
+	return &UserCenterServer{
 		svcCtx: svcCtx,
 	}
 }
 
-func (s *UserEnterServer) Login(ctx context.Context, in *pb.LoginReq) (*pb.LoginResp, error) {
+func (s *UserCenterServer) Login(ctx context.Context, in *pb.LoginReq) (*pb.LoginResp, error) {
 	l := logic.NewLoginLogic(ctx, s.svcCtx)
 	return l.Login(in)
 }
 
-func (s *UserEnterServer) Register(ctx context.Context, in *pb.RegisterReq) (*pb.RegisterResp, error) {
+func (s *UserCenterServer) Register(ctx context.Context, in *pb.RegisterReq) (*pb.RegisterResp, error) {
 	l := logic.NewRegisterLogic(ctx, s.svcCtx)
 	return l.Register(in)
 }
 
-func (s *UserEnterServer) GetUserInfo(ctx context.Context, in *pb.GetUserInfoReq) (*pb.GetUserInfoResp, error) {
+func (s *UserCenterServer) GetUserInfo(ctx context.Context, in *pb.GetUserInfoReq) (*pb.GetUserInfoResp, error) {
 	l := logic.NewGetUserInfoLogic(ctx, s.svcCtx)
 	return l.GetUserInfo(in)
 }
 
-func (s *UserEnterServer) GetUserAuthByAuthKey(ctx context.Context, in *pb.GetUserAuthByAuthKeyReq) (*pb.GetUserAuthByAuthKeyResp, error) {
+func (s *UserCenterServer) GetUserAuthByAuthKey(ctx context.Context, in *pb.GetUserAuthByAuthKeyReq) (*pb.GetUserAuthByAuthKeyResp, error) {
 	l := logic.NewGetUserAuthByAuthKeyLogic(ctx, s.svcCtx)
 	return l.GetUserAuthByAuthKey(in)
 }
 
-func (s *UserEnterServer) GetUserAuthByUserId(ctx context.Context, in *pb.GetUserAuthByUserIdReq) (*pb.GetUserAuthByUserIdResp, error) {
+func (s *UserCenterServer) GetUserAuthByUserId(ctx context.Context, in *pb.GetUserAuthByUserIdReq) (*pb.GetUserAuthByUserIdResp, error) {
 	l := logic.NewGetUserAuthByUserIdLogic(ctx, s.svcCtx)
 	return l.GetUserAuthByUserId(in)
 }
 
-func (s *UserEnterServer) GenerateToken(ctx context.Context, in *pb.GenerateTokenReq) (*pb.GenerateTokenResp, error) {
+func (s *UserCenterServer) GenerateToken(ctx context.Context, in *pb.GenerateTokenReq) (*pb.GenerateTokenResp, error) {
 	l := logic.NewGenerateTokenLogic(ctx, s.svcCtx)
 	return l.GenerateToken(in)
 }
