@@ -4,10 +4,11 @@ import (
 	"flag"
 	"fmt"
 
-	"look-look/apps/user_center/cmd/rpc/internal/config"
-	"look-look/apps/user_center/cmd/rpc/internal/server"
-	"look-look/apps/user_center/cmd/rpc/internal/svc"
-	"look-look/apps/user_center/cmd/rpc/pb"
+	"looklook/apps/user_center/cmd/rpc/internal/config"
+	"looklook/apps/user_center/cmd/rpc/internal/server"
+	"looklook/apps/user_center/cmd/rpc/internal/svc"
+	"looklook/apps/user_center/cmd/rpc/pb"
+	"looklook/pkg/interceptor/rpcserver"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/service"
@@ -32,6 +33,10 @@ func main() {
 			reflection.Register(grpcServer)
 		}
 	})
+
+	//rpc log
+	s.AddUnaryInterceptors(rpcserver.LoggerInterceptor)
+
 	defer s.Stop()
 
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)

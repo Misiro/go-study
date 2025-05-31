@@ -3,8 +3,8 @@ package svc
 import (
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
-	"look-look/apps/user_center/cmd/rpc/internal/config"
-	"look-look/apps/user_center/model"
+	"looklook/apps/user_center/cmd/rpc/internal/config"
+	"looklook/apps/user_center/model"
 )
 
 type ServiceContext struct {
@@ -13,7 +13,6 @@ type ServiceContext struct {
 
 	UserModel     model.UserModel
 	UserAuthModel model.UserAuthModel
-	SqlConn       sqlx.SqlConn
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -27,6 +26,5 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		}),
 		UserAuthModel: model.NewUserAuthModel(sqlConn, c.Cache),
 		UserModel:     model.NewUserModel(sqlConn, c.Cache),
-		SqlConn:       sqlConn,
 	}
 }

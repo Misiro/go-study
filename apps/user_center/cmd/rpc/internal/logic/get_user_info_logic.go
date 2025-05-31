@@ -2,12 +2,19 @@ package logic
 
 import (
 	"context"
+	"github.com/jinzhu/copier"
+	"github.com/pkg/errors"
+	"looklook/apps/user_center/cmd/rpc/usercenter"
+	"looklook/apps/user_center/model"
+	"looklook/pkg/xerr"
 
-	"look-look/apps/user_center/cmd/rpc/internal/svc"
-	"look-look/apps/user_center/cmd/rpc/pb"
+	"looklook/apps/user_center/cmd/rpc/internal/svc"
+	"looklook/apps/user_center/cmd/rpc/pb"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
+
+var ErrUserNotExistsError = xerr.NewErrMsg("用户不存在")
 
 type GetUserInfoLogic struct {
 	ctx    context.Context
@@ -24,7 +31,18 @@ func NewGetUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUs
 }
 
 func (l *GetUserInfoLogic) GetUserInfo(in *pb.GetUserInfoReq) (*pb.GetUserInfoResp, error) {
-	// todo: add your logic here and delete this line
 
-	return &pb.GetUserInfoResp{}, nil
+	user, err := l.svcCtx.UserModel.FindOne(l.ctx, in.Id)
+	if err != nil && !errors.Is(err, model.ErrNotFound) {
+		return nil, errors.Wrapf(xerr.NewErrCode(xerr.DB_ERROR), "GetUserInfo find user db err , id:%d , err:%v", in.Id, err)
+	}
+	if user == nil {
+		return nil, errors.Wrapf(ErrUserNotExistsError, "id:%d", in.Id)
+	}
+	var respUser usercenter.User
+	_ = copier.Copy(&respUser, user)
+
+	return &usercenter.GetUserInfoResp{
+		User: &respUser,
+	}, nil
 }

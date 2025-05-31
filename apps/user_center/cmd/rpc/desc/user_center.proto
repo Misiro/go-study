@@ -30,8 +30,8 @@ message RegisterReq {
 
 message RegisterResp{
   string accessToken = 1;
-  string accessExpire = 2;
-  string refreshAfter = 3;
+  int64 accessExpire = 2;
+  int64 refreshAfter = 3;
 }
 
 message LoginReq{

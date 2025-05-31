@@ -2,12 +2,12 @@
 // goctl 1.8.3
 // Source: user_center.proto
 
-package userenter
+package usercenter
 
 import (
 	"context"
 
-	"look-look/apps/user_center/cmd/rpc/pb"
+	"looklook/apps/user_center/cmd/rpc/pb"
 
 	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/grpc"

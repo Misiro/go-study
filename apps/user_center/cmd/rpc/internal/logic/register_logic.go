@@ -3,11 +3,15 @@ package logic
 import (
 	"context"
 	"github.com/pkg/errors"
-	"look-look/apps/user_center/model"
-	"look-look/pkg/xerr"
+	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"golang.org/x/crypto/bcrypt"
+	"looklook/apps/user_center/cmd/rpc/usercenter"
+	"looklook/apps/user_center/model"
+	"looklook/pkg/tool"
+	"looklook/pkg/xerr"
 
-	"look-look/apps/user_center/cmd/rpc/internal/svc"
-	"look-look/apps/user_center/cmd/rpc/pb"
+	"looklook/apps/user_center/cmd/rpc/internal/svc"
+	"looklook/apps/user_center/cmd/rpc/pb"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -37,5 +41,55 @@ func (l *RegisterLogic) Register(in *pb.RegisterReq) (*pb.RegisterResp, error) {
 		return nil, errors.Wrapf(ErrUserAlreadyRegisterError, "Register user exists mobile: %s, err: %v", in.Mobile, err)
 	}
 
-	return &pb.RegisterResp{}, nil
+	var userId int64
+	if err := l.svcCtx.UserModel.Trans(l.ctx, func(ctx context.Context, session sqlx.Session) error {
+		user := new(model.User)
+		user.Mobile = in.Mobile
+		if len(in.Nickname) == 0 {
+			user.Nickname = tool.Krand(8, tool.KC_RAND_KIND_ALL)
+		} else {
+			user.Nickname = in.Nickname
+		}
+		if len(in.Password) > 0 {
+			password, err := bcrypt.GenerateFromPassword([]byte(in.Password), bcrypt.DefaultCost)
+			user.Password = string(password)
+			if err != nil {
+				return errors.Wrapf(xerr.NewErrCode(xerr.SERVER_COMMON_ERROR), "%v", err)
+			}
+		}
+		insertResult, err := l.svcCtx.UserModel.Insert(ctx, session, user)
+		if err != nil {
+			return errors.Wrapf(xerr.NewErrCode(xerr.DB_ERROR), "Register db user Insert err: %v, user: %+v", err, user)
+		}
+		lastId, err := insertResult.LastInsertId()
+		if err != nil {
+			return errors.Wrapf(xerr.NewErrCode(xerr.DB_ERROR), "Register db user insertResult.LastInsertId err: %v, user: %+v", err, user)
+		}
+		userId = lastId
+
+		userAuth := new(model.UserAuth)
+		userAuth.UserId = lastId
+		userAuth.AuthKey = in.AuthKey
+		userAuth.AuthType = in.AuthType
+		if _, err := l.svcCtx.UserAuthModel.Insert(ctx, session, userAuth); err != nil {
+			return errors.Wrapf(xerr.NewErrCode(xerr.DB_ERROR), "Register db user_auth Insert err: %v, userAuth: %v", err, userAuth)
+		}
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+
+	generateTokeLogic := NewGenerateTokenLogic(l.ctx, l.svcCtx)
+	tokenResp, err := generateTokeLogic.GenerateToken(&usercenter.GenerateTokenReq{
+		UserId: userId,
+	})
+	if err != nil {
+		return nil, errors.Wrapf(ErrGenerateTokenError, "GenerateToken userId: %d", userId)
+	}
+
+	return &usercenter.RegisterResp{
+		AccessToken:  tokenResp.AccessToken,
+		AccessExpire: tokenResp.AccessExpire,
+		RefreshAfter: tokenResp.RefreshAfter,
+	}, nil
 }

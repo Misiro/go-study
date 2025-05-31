@@ -7,9 +7,9 @@ package server
 import (
 	"context"
 
-	"look-look/apps/user_center/cmd/rpc/internal/logic"
-	"look-look/apps/user_center/cmd/rpc/internal/svc"
-	"look-look/apps/user_center/cmd/rpc/pb"
+	"looklook/apps/user_center/cmd/rpc/internal/logic"
+	"looklook/apps/user_center/cmd/rpc/internal/svc"
+	"looklook/apps/user_center/cmd/rpc/pb"
 )
 
 type UserEnterServer struct {
