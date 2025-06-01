@@ -1,0 +1,829 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "title": "旅游服务",
+    "version": "v1"
+  },
+  "host": "127.0.0.1",
+  "basePath": "/",
+  "paths": {
+    "/travel/v1/homestay-business/good-boss": {
+      "post": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "good boss",
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "userId",
+                      "nickname",
+                      "avatar",
+                      "info",
+                      "rank"
+                    ],
+                    "properties": {
+                      "avatar": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "info": {
+                        "description": "房东介绍",
+                        "type": "string"
+                      },
+                      "nickname": {
+                        "type": "string"
+                      },
+                      "rank": {
+                        "description": "排名",
+                        "type": "integer"
+                      },
+                      "userId": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay-business/homestay-business-detail": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "boss detail",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "boss": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "userId",
+                    "nickname",
+                    "avatar",
+                    "info",
+                    "rank"
+                  ],
+                  "properties": {
+                    "avatar": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "info": {
+                      "description": "房东介绍",
+                      "type": "string"
+                    },
+                    "nickname": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "description": "排名",
+                      "type": "integer"
+                    },
+                    "userId": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay-business/homestay-business-list": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "business list",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "lastId",
+                "pageSize"
+              ],
+              "properties": {
+                "lastId": {
+                  "type": "integer"
+                },
+                "pageSize": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "info",
+                      "tags",
+                      "cover",
+                      "star",
+                      "isFav",
+                      "headerImg",
+                      "sellMonth",
+                      "personConsume"
+                    ],
+                    "properties": {
+                      "cover": {
+                        "type": "string"
+                      },
+                      "headerImg": {
+                        "description": "店招门头图片",
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "info": {
+                        "description": "店铺介绍",
+                        "type": "string"
+                      },
+                      "isFav": {
+                        "type": "integer"
+                      },
+                      "personConsume": {
+                        "description": "个人消费",
+                        "type": "integer"
+                      },
+                      "sellMonth": {
+                        "description": "月销售",
+                        "type": "integer"
+                      },
+                      "star": {
+                        "type": "number"
+                      },
+                      "tags": {
+                        "description": "标签，多个用“,”分割",
+                        "type": "string"
+                      },
+                      "title": {
+                        "description": "店铺名称",
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay-comment/comment-list": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "homestay comment list",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "lastId",
+                "pageSize"
+              ],
+              "properties": {
+                "lastId": {
+                  "type": "integer"
+                },
+                "pageSize": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "homestayId",
+                      "content",
+                      "star",
+                      "userId",
+                      "nickname",
+                      "avatar"
+                    ],
+                    "properties": {
+                      "avatar": {
+                        "type": "string"
+                      },
+                      "content": {
+                        "type": "string"
+                      },
+                      "homestayId": {
+                        "type": "integer"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "nickname": {
+                        "type": "string"
+                      },
+                      "star": {
+                        "type": "number"
+                      },
+                      "userId": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay/business-ist": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "boss all homestay room",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "lastId",
+                "pageSize",
+                "homestayBusinessId"
+              ],
+              "properties": {
+                "homestayBusinessId": {
+                  "type": "integer"
+                },
+                "lastId": {
+                  "type": "integer"
+                },
+                "pageSize": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "subTitle",
+                      "banner",
+                      "info",
+                      "peopleNum",
+                      "homestayBusinessId",
+                      "userId",
+                      "rowState",
+                      "rowType",
+                      "foodInfo",
+                      "foodPrice",
+                      "homestayPrice",
+                      "marketHomestayPrice"
+                    ],
+                    "properties": {
+                      "banner": {
+                        "type": "string"
+                      },
+                      "foodInfo": {
+                        "description": "餐食标准",
+                        "type": "string"
+                      },
+                      "foodPrice": {
+                        "description": "餐食价格",
+                        "type": "number"
+                      },
+                      "homestayBusinessId": {
+                        "description": "店铺id",
+                        "type": "integer"
+                      },
+                      "homestayPrice": {
+                        "description": "民宿价格",
+                        "type": "number"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "info": {
+                        "type": "string"
+                      },
+                      "marketHomestayPrice": {
+                        "description": "民宿市场价格",
+                        "type": "number"
+                      },
+                      "peopleNum": {
+                        "description": "容纳人的数量",
+                        "type": "integer"
+                      },
+                      "rowState": {
+                        "description": "0:下架 1:上架",
+                        "type": "integer"
+                      },
+                      "rowType": {
+                        "description": "售卖类型0：按房间出售 1:按人次出售",
+                        "type": "integer"
+                      },
+                      "subTitle": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "房东id",
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay/guess-list": {
+      "post": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "guess homestay room",
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "subTitle",
+                      "banner",
+                      "info",
+                      "peopleNum",
+                      "homestayBusinessId",
+                      "userId",
+                      "rowState",
+                      "rowType",
+                      "foodInfo",
+                      "foodPrice",
+                      "homestayPrice",
+                      "marketHomestayPrice"
+                    ],
+                    "properties": {
+                      "banner": {
+                        "type": "string"
+                      },
+                      "foodInfo": {
+                        "description": "餐食标准",
+                        "type": "string"
+                      },
+                      "foodPrice": {
+                        "description": "餐食价格",
+                        "type": "number"
+                      },
+                      "homestayBusinessId": {
+                        "description": "店铺id",
+                        "type": "integer"
+                      },
+                      "homestayPrice": {
+                        "description": "民宿价格",
+                        "type": "number"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "info": {
+                        "type": "string"
+                      },
+                      "marketHomestayPrice": {
+                        "description": "民宿市场价格",
+                        "type": "number"
+                      },
+                      "peopleNum": {
+                        "description": "容纳人的数量",
+                        "type": "integer"
+                      },
+                      "rowState": {
+                        "description": "0:下架 1:上架",
+                        "type": "integer"
+                      },
+                      "rowType": {
+                        "description": "售卖类型0：按房间出售 1:按人次出售",
+                        "type": "integer"
+                      },
+                      "subTitle": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "房东id",
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay/homestay-detail": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "homestay room detail",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "homestay": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "title",
+                    "subTitle",
+                    "banner",
+                    "info",
+                    "peopleNum",
+                    "homestayBusinessId",
+                    "userId",
+                    "rowState",
+                    "rowType",
+                    "foodInfo",
+                    "foodPrice",
+                    "homestayPrice",
+                    "marketHomestayPrice"
+                  ],
+                  "properties": {
+                    "banner": {
+                      "type": "string"
+                    },
+                    "foodInfo": {
+                      "description": "餐食标准",
+                      "type": "string"
+                    },
+                    "foodPrice": {
+                      "description": "餐食价格",
+                      "type": "number"
+                    },
+                    "homestayBusinessId": {
+                      "description": "店铺id",
+                      "type": "integer"
+                    },
+                    "homestayPrice": {
+                      "description": "民宿价格",
+                      "type": "number"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "info": {
+                      "type": "string"
+                    },
+                    "marketHomestayPrice": {
+                      "description": "民宿市场价格",
+                      "type": "number"
+                    },
+                    "peopleNum": {
+                      "description": "容纳人的数量",
+                      "type": "integer"
+                    },
+                    "rowState": {
+                      "description": "0:下架 1:上架",
+                      "type": "integer"
+                    },
+                    "rowType": {
+                      "description": "售卖类型0：按房间出售 1:按人次出售",
+                      "type": "integer"
+                    },
+                    "subTitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "description": "房东id",
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/travel/v1/homestay/homestay-list": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          ""
+        ],
+        "summary": "homestay room list",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "page",
+                "pageSize"
+              ],
+              "properties": {
+                "page": {
+                  "type": "integer"
+                },
+                "pageSize": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "subTitle",
+                      "banner",
+                      "info",
+                      "peopleNum",
+                      "homestayBusinessId",
+                      "userId",
+                      "rowState",
+                      "rowType",
+                      "foodInfo",
+                      "foodPrice",
+                      "homestayPrice",
+                      "marketHomestayPrice"
+                    ],
+                    "properties": {
+                      "banner": {
+                        "type": "string"
+                      },
+                      "foodInfo": {
+                        "description": "餐食标准",
+                        "type": "string"
+                      },
+                      "foodPrice": {
+                        "description": "餐食价格",
+                        "type": "number"
+                      },
+                      "homestayBusinessId": {
+                        "description": "店铺id",
+                        "type": "integer"
+                      },
+                      "homestayPrice": {
+                        "description": "民宿价格",
+                        "type": "number"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "info": {
+                        "type": "string"
+                      },
+                      "marketHomestayPrice": {
+                        "description": "民宿市场价格",
+                        "type": "number"
+                      },
+                      "peopleNum": {
+                        "description": "容纳人的数量",
+                        "type": "integer"
+                      },
+                      "rowState": {
+                        "description": "0:下架 1:上架",
+                        "type": "integer"
+                      },
+                      "rowType": {
+                        "description": "售卖类型0：按房间出售 1:按人次出售",
+                        "type": "integer"
+                      },
+                      "subTitle": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "房东id",
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-date": "2025-05-31 23:27:25",
+  "x-description": "This is a goctl generated swagger file.",
+  "x-github": "https://github.com/zeromicro/go-zero",
+  "x-go-zero-doc": "https://go-zero.dev/",
+  "x-goctl-version": "1.8.3"
+}

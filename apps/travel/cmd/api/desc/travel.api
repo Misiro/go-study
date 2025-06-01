@@ -1,0 +1,72 @@
+syntax = "v1"
+
+info (
+	title:   "旅游服务"
+	desc:    "旅游服务"
+	author:  "Misiro"
+	email:   "OnlyRailgun@outlook.com"
+	version: "v1"
+)
+
+import (
+	"homestay/homestay.api"
+	"homestay_business/homestay_business.api"
+	"homestay_comment/homestay_comment.api"
+)
+
+//=====================================> travel-homestay v1 <=================================
+//no need login
+@server (
+	prefix: travel/v1
+	group:  homestay
+)
+service travel {
+	@doc "homestay room list"
+	@handler homestayList
+	post /homestay/homestay-list (HomestayListReq) returns (HomestayListResp)
+
+	@doc "boss all homestay room"
+	@handler businessList
+	post /homestay/business-ist (BusinessListReq) returns (BusinessListResp)
+
+	@doc "guess homestay room"
+	@handler guessList
+	post /homestay/guess-list (GuessListReq) returns (GuessListResp)
+
+	@doc "homestay room detail"
+	@handler homestayDetail
+	post /homestay/homestay-detail (HomestayDetailReq) returns (HomestayDetailResp)
+}
+
+//====================================> travel-homestayBusiness v1 <====================================
+//no need login
+@server (
+	prefix: travel/v1
+	group:  homestay_business
+)
+service travel {
+	@doc "good boss"
+	@handler goodBoss
+	post /homestay-business/good-boss (GoodBossReq) returns (GoodBossResp)
+
+	@doc "business list"
+	@handler homestayBusinessList
+	post /homestay-business/homestay-business-list (HomestayBusinessListReq) returns (HomestayBusinessListResp)
+
+	@doc "boss detail"
+	@handler homestayBusinessDetail
+	post /homestay-business/homestay-business-detail (HomestayBusinessDetailReq) returns (HomestayBusinessDetailResp)
+}
+
+//========================> homestay-homestayComment v1 <===================================
+//no need login
+@server (
+	prefix: travel/v1
+	group:  homestay_comment
+)
+service travel {
+	@doc "homestay comment list"
+	@handler commentList
+	post /homestay-comment/comment-list (CommentListReq) returns (CommentListResp)
+}
+
