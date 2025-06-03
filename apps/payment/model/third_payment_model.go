@@ -20,8 +20,8 @@ type (
 )
 
 // NewThirdPaymentModel returns a model for the database table.
-func NewThirdPaymentModel(conn sqlx.SqlConn, c cache.CacheConf, opts ...cache.Option) ThirdPaymentModel {
+func NewThirdPaymentModel(conn sqlx.SqlConn, c cache.CacheConf) ThirdPaymentModel {
 	return &customThirdPaymentModel{
-		defaultThirdPaymentModel: newThirdPaymentModel(conn, c, opts...),
+		defaultThirdPaymentModel: newThirdPaymentModel(conn, c),
 	}
 }
