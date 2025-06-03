@@ -33,8 +33,8 @@ func (l *UserHomestayOrderListLogic) UserHomestayOrderList(in *pb.UserHomestayOr
 
 	whereBuilder := l.svcCtx.HomestayOrderModel.SelectBuilder().Where(squirrel.Eq{"user_id": in.UserId})
 	//There are supported states in the filter, otherwise return all
-	if in.TraderState >= model.HomestayOrderTradeStateCancel && in.TraderState <= model.HomestayOrderTradeStateExpire {
-		whereBuilder = whereBuilder.Where(squirrel.Eq{"trade_state": in.TraderState})
+	if in.TradeState >= model.HomestayOrderTradeStateCancel && in.TradeState <= model.HomestayOrderTradeStateExpire {
+		whereBuilder = whereBuilder.Where(squirrel.Eq{"trade_state": in.TradeState})
 	}
 
 	list, err := l.svcCtx.HomestayOrderModel.FindPageListByIdDESC(l.ctx, whereBuilder, in.LastId, in.PageSize)

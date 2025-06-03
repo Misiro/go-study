@@ -79,7 +79,7 @@ message UserHomestayOrderListReq {
   int64           lastId = 1;
   int64           pageSize = 2;
   int64           userId = 3;
-  int64           traderState = 4;
+  int64           tradeState = 4;
 }
 message UserHomestayOrderListResp {
   repeated HomestayOrder list = 1;
