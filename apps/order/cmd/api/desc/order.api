@@ -1,0 +1,33 @@
+syntax = "v1"
+
+info (
+	title:   "订单服务"
+	desc:    "订单服务"
+	author:  "Misiro"
+	email:   "OnlyRailgun@outlook.com"
+	version: "v1"
+)
+
+import (
+	"order/order.api"
+)
+
+@server (
+	prefix: order/v1
+	group:  homestay_order
+	jwt:    JwtAuth
+)
+service order {
+	@doc "创建民宿订单"
+	@handler createHomestayOrder
+	post /homestay-order/create-homestay-order (CreateHomestayOrderReq) returns (CreateHomestayOrderResp)
+
+	@doc "用户订单列表"
+	@handler userHomestayOrderList
+	post /homestay-order/user-homestay-order-list (UserHomestayOrderListReq) returns (UserHomestayOrderListResp)
+
+	@doc "用户订单明细"
+	@handler userHomestayOrderDetail
+	post /homestay-order/user-homestay-order-detail (UserHomestayOrderDetailReq) returns (UserHomestayOrderDetailResp)
+}
+
