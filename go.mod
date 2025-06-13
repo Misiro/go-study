@@ -78,6 +78,7 @@ require (
 	github.com/silenceper/wechat/v2 v2.1.8
 	github.com/spaolacci/murmur3 v1.1.0 // indirect
 	github.com/spf13/cast v1.7.0 // indirect
+	github.com/wechatpay-apiv3/wechatpay-go v0.2.20
 	github.com/zeromicro/go-queue v1.2.2
 	go.etcd.io/etcd/api/v3 v3.5.15 // indirect
 	go.etcd.io/etcd/client/pkg/v3 v3.5.15 // indirect

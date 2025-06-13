@@ -1,0 +1,35 @@
+syntax = "v1"
+
+info (
+	title:   "支付服务"
+	desc:    "支付服务"
+	author:  "Misiro"
+	email:   "OnlyRailgun@outlook.com"
+	version: "v1"
+)
+
+import (
+	"third_payment/third_payment.api"
+)
+
+@server (
+	prefix: "payment/v1"
+	group:  "third_payment"
+)
+service payment {
+	@doc "third payment: wechat pay callback"
+	@handler thirdPaymentWxPayCallback
+	post /third-payment/third-payment-wx-pay-callback (ThirdPaymentWxPayCallbackReq) returns (ThirdPaymentWxPayCallbackResp)
+}
+
+@server (
+	prefix: "payment/v1"
+	group:  "third_payment"
+	jwt:    JwtAuth
+)
+service payment {
+	@doc "third payment: wechat pay"
+	@handler thirdPaymentWxPay
+	post /third-payment/third-payment-wx-pay (ThirdPaymentWxPayReq) returns (ThirdPaymentWxPayResp)
+}
+
